@@ -1,15 +1,29 @@
-# Contribution [#]: [Issue Title]
+# Contribution [#]: Verify license in Web UI dependencies
 
-**Contribution Number:** [1 / 2 / 3]  
-**Student:** [Your Name]  
-**Issue:** [GitHub issue link]  
-**Status:** [Phase I / Phase II / Phase III / Phase IV] [In Progress / Complete]
+**Contribution Number:** 1
+**Student:** Haithem Salmi
+**Issue:** https://github.com/trinodb/trino-gateway/issues/984
+**Status:** Phase I Complete
 
 ---
 
 ## Why I Chose This Issue
 
-[1-2 paragraphs explaining why this issue interests you, how it matches your skills/learning goals, what you hope to learn]
+I chose issue #984 "Verify license in Web UI dependencies" because trino is a project that is based on Java, Typescript, and Shell all languages that I'm experienced in. Furthermore, the
+issue itself is relatively straightforward, there is not a lot of debate regarding the implementation, and it is not a massive overhaul so I believe it would be a great first choice for a starting contribution. 
+
+Specifically, I selected this issue because:
+1. There is clear documentation on how to get started.
+2. I have experience with dependency compliance and npm checks.
+3. It, as mentioned, matches my existing Typescript experience. 
+
+Going forward, I understand that the current goal is to add automated license checking to catch unwanted licenses so I will be wiring in that validation. 
+
+I have left a comment on the issue asking to contribute on it. I have not received a response yet, but based on looking at other "good-first issue" labeled issues in trino's repository, it seems that 
+these issues have still not been completed, but do get responses eventually, so there is reason to assume this one has not been either. I also noticed that the issue has a linked PR, but the issue appears to have been raised after the PR containing the current implementation, which suggests that the remaining work may still need to be completed.
+
+
+
 
 ---
 
