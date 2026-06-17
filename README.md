@@ -3,7 +3,7 @@
 **Contribution Number:** 1
 **Student:** Haithem Salmi
 **Issue:** https://github.com/trinodb/trino-gateway/issues/984
-**Status:** Phase I Complete
+**Status:** Phase II Complete
 
 ---
 
@@ -51,13 +51,31 @@ these issues have still not been completed, but do get responses eventually, so 
 
 ### Environment Setup
 
-[Notes on setting up your local development environment - challenges you faced, how you solved them]
+Project did not have a dev container. Instead, I went through TrinoDB's set-up documentation to get started. No real issues as the setup instructions were detailed and straightforward. I will say, however, pnpm was not installed pnpm was not installed globally and ran into some issues with that. 
+
+Working branch: https://github.com/hhiamte/trino-gateway/tree/fix-issue-984
+
+
+
+
 
 ### Steps to Reproduce
 
-1. [Step 1]
-2. [Step 2]
-3. [Observed result]
+
+1. Open 'webapp/package.json'
+2. Check the available scripts.
+3. Search the repo for license verification commands:
+```bash rg -n "check:licenses|allowed-licenses|license.*pnpm|pnpm.*license|package-lock.*license|pnpm-lock.*license" webapp .github pom.xml gateway-ha/pom.xml```
+
+4. Check how CI runs
+5. Check how Maven runs the Web UI
+6. Try to run the expected license verification script:
+
+```bash npm --prefix webapp run check:licenses ```
+
+**Expected:** The Web UI build should include an automated dependency license verification step. 
+
+**Actual:** There is no Web UI license verification step.
 
 ### Reproduction Evidence
 
@@ -81,20 +99,23 @@ these issues have still not been completed, but do get responses eventually, so 
 
 Using UMPIRE framework (adapted):
 
-**Understand:** [Restate the problem]
+**Understand:** Trino Gateway has a Web UI in `webapp`. The issue asks to verify Web UI dependency licenses. Trino Gateway currently builds the Web UI but does not verify dependency licenses.
 
-**Match:** [What similar patterns/solutions exist in the codebase?]
+**Match:** Trino PR 27832 added an `allowed-licenses.txt` file and a `check:licenses` script that compares lockfile licenses against the allowlist. Gateway uses `pnpm-lock.yaml`, not `package-lock.json`, so the same idea needs to be adapted for pnpm.
 
-**Plan:** [Step-by-step implementation plan]
-1. [Modify file X to do Y]
-2. [Add function Z]
-3. [Update tests]
+**Plan:** 
+1. Add an allowlist file for accepted Web UI dependency licenses.
+2. Add a Web UI license-check script that reads `webapp/pnpm-lock.yaml`.
+3. Extract unique dependency license values from the pnpm lockfile.
+4. Fail the command if any license is not present in the allowlist.
+5. Wire the check into the Web UI build path, likely by adding it to `webapp/package.json` and/or Maven's frontend plugin execution.
+6. Keep the change scoped to Web UI dependency license validation.
 
-**Implement:** [Link to your branch/commits as you work]
+**Implement:**  https://github.com/hhiamte/trino-gateway/tree/fix-issue-984
 
-**Review:** [Self-review checklist - does it follow the project's contribution guidelines?]
+**Review:** I will self-review against `.github/CONTRIBUTING.md` and Trino's contribution process before opening a PR. The likely commit message is `Check Web UI dependency licenses`. Release notes should not be required because this is a build/check improvement, not a user-visible change.
 
-**Evaluate:** [How will you verify it works?]
+**Evaluate:** Run the new license check and confirm it passes with the current lockfile. Then temporarily use a disallowed license case and confirm the check fails. 
 
 ---
 
