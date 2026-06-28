@@ -3,7 +3,7 @@
 **Contribution Number:** 1
 **Student:** Haithem Salmi
 **Issue:** https://github.com/trinodb/trino-gateway/issues/984
-**Status:** Phase III Complete
+**Status:** Phase IV Complete
 
 ---
 
@@ -46,7 +46,7 @@ Before my change, `webapp/package.json` had scripts for `dev`, `build`, `lint`, 
 The main affected component is the Web UI under `webapp`. The specific files involved in the fix are `webapp/package.json`, `webapp/allowed-licenses.txt`, and `webapp/scripts/check-licenses.js`. The Maven build in `gateway-ha/pom.xml` is also relevant because it already runs `pnpm run build`, so wiring the check into the Web UI build makes Maven and CI run it automatically.
 
 ---
-
+ano
 ## Reproduction Process
 
 ### Environment Setup
@@ -193,7 +193,7 @@ Files modified:
 
 Key commit:
 
-- `6469855 Check Web UI dependency licenses`
+- `5804180 Check Web UI dependency licenses`
 
 ### Week [Y] Progress
 
@@ -202,7 +202,7 @@ Key commit:
 ### Code Changes
 
 - **Files modified:** `webapp/package.json`, `webapp/allowed-licenses.txt`, `webapp/scripts/check-licenses.js`
-- **Key commits:** `6469855 Check Web UI dependency licenses`
+- **Key commits:** `5804180 Check Web UI dependency licenses`
 - **Approach decisions:** I used a plain JavaScript script so the check can run directly with Node before the Web UI build. I put it in `webapp/scripts/` because it is build tooling, not React application code. I used `allowed-licenses.txt` to match the pattern from the related Trino PR. Because pnpm's lockfile does not record licenses, the script checks installed package manifests under `webapp/node_modules/.pnpm`.
 
 ---
@@ -224,15 +224,16 @@ https://github.com/hhiamte/trino-gateway/tree/fix-issue-984
 
 ## Pull Request
 
-**PR Link:** [GitHub PR URL when submitted]
+**PR Link:** https://github.com/trinodb/trino-gateway/pull/1138
 
-**PR Description:** [Draft or final PR description - much of the content above can be adapted]
+**PR Description:** This pull request adds automated license verification for Trino Gateway's Web UI dependencies. It adds an allowed license list, a Web UI license-check script, and wires the check into the Web UI build path so dependency license issues can be caught before merging.
 
 **Maintainer Feedback:**
-- [Date]: [Summary of feedback received]
-- [Date]: [How you addressed it]
+- No maintainer feedback has been received yet. I will monitor the pull request and respond to review comments professionally. If changes are requested, I will update my branch, push the fixes, and reply with a clear summary of what changed.
 
-**Status:** [Awaiting review / Iterating / Approved / Merged]
+**Status:** Awaiting review
+
+**Phase IV Complete.**
 
 ---
 
